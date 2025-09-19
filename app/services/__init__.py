@@ -12,3 +12,12 @@ class BaseService:
     def _to_response(self, doc, class_name):
         doc = self._replace_id(doc)
         return class_name(**doc)
+
+def serializableDoc(doc):
+    doc["id"] = str(doc["_id"])
+    del doc["_id"]
+    return doc
+
+def serializableDocs(docs):
+    docs = [serializableDoc(doc) for doc in docs]
+    return docs
